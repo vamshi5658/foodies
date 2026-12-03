@@ -1,0 +1,25 @@
+#wrapper {
+  min-height: 100vh;
+}
+
+#sidebar-wrapper {
+  flex-shrink: 0;
+  width: 240px;
+}
+
+#sidebar-wrapper .sidebar-heading {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.875rem 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#page-content-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}

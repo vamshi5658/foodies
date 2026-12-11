@@ -1,8 +1,13 @@
-const FoodItem = ({ name, description, price, imageUrl }) => {
+import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { StoreContext } from '../../context/storeContext.jsx';
+
+const FoodItem = ({ id, name, description, price, imageUrl }) => {
+    const {increasequantity,decreasequantity,quantities}=useContext(StoreContext);
   return (
          <div className="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center">
-             <div className="card" style={{ maxWidth: "320px" }}>
-    <img src={imageUrl} className="card-img-top" alt={name} height={300}/>
+             <div className="card" style={{ maxWidth: "320px"}}>
+    <Link to={`/food/${id}`}><img src={imageUrl} className="card-img-top" alt={name} height={300}/></Link>
     <div className="card-body">
         <h5 className="card-title">{name}</h5>
         <p className="card-text">{description}</p>
@@ -19,8 +24,16 @@ const FoodItem = ({ name, description, price, imageUrl }) => {
         </div>
     </div>
     <div className="card-footer d-flex justify-content-between bg-light">
-        <button className="btn btn-primary btn-sm">Add to Cart</button>
-        <button className="btn btn-outline-secondary btn-sm"><i className="bi bi-heart"></i></button>
+        <Link className="btn btn-primary btn-sm" to={`/food/${id}`}>View food</Link>
+       {quantities[id]>0 ?(
+          <div className="d-flex align-items-center gap-2">
+                <button className="btn btn-danger btn-sm" onClick={() => decreasequantity(id)}><i className="bi bi-dash-circle"></i></button>
+                <span className="fw-bold">{quantities[id]}</span>
+                <button className="btn btn-success btn-sm" onClick={() => increasequantity(id)}><i className="bi bi-plus-circle"></i></button>
+          </div>
+       ):(
+            <button className="btn btn-primary btn-sm" onClick={() => increasequantity(id)}><i className="bi bi-plus-circle"></i></button>
+       )}
     </div>
 </div>
           </div>

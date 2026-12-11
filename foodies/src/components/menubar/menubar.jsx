@@ -1,8 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { assets } from '../../assets/assets';
 import './menubar.css';
+import { useContext } from 'react';
+import { StoreContext } from '../../context/storeContext.jsx';
 
 const Menubar = () => {
+  const { quantities } = useContext(StoreContext);
+  const uniqueItems=Object.values(quantities).filter(qty=>qty>0).length;
   return (
     <div>
        <nav className="navbar navbar-expand-lg bg-body-tertiary">
@@ -14,20 +18,22 @@ const Menubar = () => {
     <div className="collapse navbar-collapse" id="navbarSupportedContent">
       <ul className="navbar-nav me-auto mb-2 mb-lg-0">
         <li className="nav-item">
-          <Link className="nav-link "  to="/">Home</Link>
+          <NavLink className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/" end>Home</NavLink>
         </li>
         <li className="nav-item">
-          <Link className="nav-link" to="/explore">Explore</Link>
+          <NavLink className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/explore">Explore</NavLink>
         </li>
          <li className="nav-item">
-          <Link className="nav-link" to="/contact">Contact Us</Link>
+          <NavLink className={({isActive}) => isActive ? 'nav-link active' : 'nav-link'} to="/contact">Contact Us</NavLink>
         </li>
         </ul>
         <div className="d-flex align-items-center gap-4">
+           <Link to='/cart'>
             <div className="position-relative">
                 <img src={assets.cart} alt="Shopping cart" height={50} width={50}/>
-                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">5</span>
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">{uniqueItems}</span>
             </div>
+            </Link>
         </div>
         <button className='btn btn-outline-primary'>Login</button>
         <button className='btn btn-outline-success'>Register</button>

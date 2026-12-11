@@ -31,7 +31,7 @@ export const categories=[
         icon: cake
     },
     {
-        category:'Ice cream',
+        category:'Icecream',
         icon:ice4
     }
 ]

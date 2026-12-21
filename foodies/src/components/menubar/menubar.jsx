@@ -3,10 +3,12 @@ import { assets } from '../../assets/assets';
 import './menubar.css';
 import { useContext } from 'react';
 import { StoreContext } from '../../context/storeContext.jsx';
+import { useNavigate } from 'react-router-dom';
 
 const Menubar = () => {
   const { quantities } = useContext(StoreContext);
   const uniqueItems=Object.values(quantities).filter(qty=>qty>0).length;
+  const navigate = useNavigate();
   return (
     <div>
        <nav className="navbar navbar-expand-lg bg-body-tertiary">
@@ -35,8 +37,8 @@ const Menubar = () => {
             </div>
             </Link>
         </div>
-        <button className='btn btn-outline-primary'>Login</button>
-        <button className='btn btn-outline-success'>Register</button>
+        <button className='btn btn-outline-primary' onClick={() => navigate('/login')}>Login</button>
+        <button className='btn btn-outline-success' onClick={() => navigate('/register')}>Register</button>
     </div>
   </div>
   </nav>

@@ -4,10 +4,17 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import axios from 'axios';
 import { fetchFoodDetails } from '../../service/foodService';
+import { useContext } from 'react';
+import { StoreContext } from '../../context/storeContext.jsx';
+import { useNavigate } from 'react-router-dom';
+
 
 const FoodDetails = () => {
     const {id}=useParams();
     const[data,setData]=useState({});
+    const {increasequantity} = useContext(StoreContext);
+    const navigate=useNavigate();
+
     
     useEffect(()=>{
         const loadFoodDetails=async()=>{
@@ -16,6 +23,10 @@ const FoodDetails = () => {
         }
         loadFoodDetails();
     },[id]);
+    const addToCart=()=>{
+        increasequantity(data.id);
+        navigate('/cart');
+    }
 
     return (
    <section className="py-5">
@@ -29,7 +40,7 @@ const FoodDetails = () => {
                         </div>
                         <p className="lead">{data.description}</p>
                         <div className="d-flex">
-                            <button className="btn btn-outline-dark flex-shrink-0" type="button">
+                            <button className="btn btn-outline-dark flex-shrink-0" type="button" onClick={addToCart}>
                                 <i className="bi-cart-fill me-1"></i>
                                 Add to cart
                             </button>

@@ -1,5 +1,6 @@
 package food.clone.food.service;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import food.clone.food.entity.userentity;
@@ -12,6 +13,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class userserviceimp implements userservice {
     private final userrepository userrepo;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public userresponse registeruser(userrequest request) {
@@ -25,7 +27,7 @@ public class userserviceimp implements userservice {
         return userentity.builder()
                 .email(request.getEmail())
                 .name(request.getName())
-                .password(request.getPassword())
+                .password(passwordEncoder.encode(request.getPassword()))
                 .build();
     }
     private  userresponse convetToResponse(userentity registereduser){

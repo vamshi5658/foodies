@@ -42,7 +42,7 @@ public class securityconfig {
         http
             .cors(Customizer.withDefaults())
             .csrf(AbstractHttpConfigurer::disable)
-            .authorizeHttpRequests(auth->auth.requestMatchers("/api/register", "/api/login", "/api/food/**").permitAll().anyRequest().authenticated())
+            .authorizeHttpRequests(auth->auth.requestMatchers("/api/register", "/api/login","/api/food/**").permitAll().anyRequest().authenticated())
             .sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         http.addFilterBefore(
             new jwtauthfilter(jwttoken, logindetailservice),

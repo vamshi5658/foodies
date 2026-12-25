@@ -6,9 +6,14 @@ import { StoreContext } from '../../context/storeContext.jsx';
 import { useNavigate } from 'react-router-dom';
 
 const Menubar = () => {
-  const { quantities } = useContext(StoreContext);
+  const { quantities,token,setToken} = useContext(StoreContext);
   const uniqueItems=Object.values(quantities).filter(qty=>qty>0).length;
   const navigate = useNavigate();
+  const logout=()=>{
+    localStorage.removeItem("token");
+    setToken("");
+    navigate("/")
+  };
   return (
     <div>
        <nav className="navbar navbar-expand-lg bg-body-tertiary">
@@ -37,8 +42,26 @@ const Menubar = () => {
             </div>
             </Link>
         </div>
-        <button className='btn btn-outline-primary' onClick={() => navigate('/login')}>Login</button>
-        <button className='btn btn-outline-success' onClick={() => navigate('/register')}>Register</button>
+        {
+          !token?
+          <>
+              <button className='btn btn-outline-primary' onClick={() => navigate('/login')}>Login</button>
+              <button className='btn btn-outline-success' onClick={() => navigate('/register')}>Register</button>
+          </>:<div className="dropdown">
+            <button
+              className="btn btn-link dropdown-toggle text-decoration-none text-dark"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Account
+            </button>
+            <ul className="dropdown-menu dropdown-menu-end">
+              <li><Link className="dropdown-item" to="/order">Orders</Link></li>
+              <li><button className="dropdown-item" type="button" onClick={logout}>Logout</button></li>
+            </ul>
+          </div>
+        }
     </div>
   </div>
   </nav>

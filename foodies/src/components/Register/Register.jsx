@@ -1,8 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Register.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const Register = () => {
+  const naviagate=useNavigate();
+  const[data,setData]=useState({
+    name:'',
+    email:'',
+    password:''
+  });
+  const onChangeHandler=(event)=>{
+    const name=event.target.name;
+    const value=event.target.value;
+    setData(data=>({...data,[name]:value}));
+  }
+  const onSubmitHandler=async(event)=>{
+    event.preventDefault();
+    try {
+      const response=await axios.post('http://localhost:8080/api/register',data);
+      if(response.status===201){
+        toast.success("successfully registered");
+        naviagate('/login');
+      }
+      else{
+        toast.error('error to register');
+      }
+    } catch (error) {
+        toast.error('error to register');
+    }
+  }
   return (
     <div className="container">
     <div className="row">
@@ -10,17 +38,17 @@ const Register = () => {
         <div className="card border-0 shadow rounded-3 my-5">
           <div className="card-body p-4 p-sm-5">
             <h5 className="card-title text-center mb-5 fw-light fs-5">Sign Up</h5>
-            <form>
+            <form onSubmit={onSubmitHandler}>
               <div className="form-floating mb-3">
-                <input type="email" className="form-control" id="floatingInput" placeholder="name@example.com"/>
+                <input type="email" className="form-control" id="floatingInput" placeholder="name@example.com" name='email' onChange={onChangeHandler} value={data.email} required/>
                 <label htmlFor="floatingInput">Email address</label>
               </div>
               <div className="form-floating mb-3">
-                <input type="text" className="form-control" id="floatingInput" placeholder="full name"/>
+                <input type="text" className="form-control" id="floatingInput" placeholder="full name" name='name' onChange={onChangeHandler} value={data.name} required/>
                 <label htmlFor="floatingInput">Full name</label>
               </div>
               <div className="form-floating mb-3">
-                <input type="password" className="form-control" id="floatingPassword" placeholder="Password"/>
+                <input type="password" className="form-control" id="floatingPassword" placeholder="Password" name='password' onChange={onChangeHandler} value={data.password} required/>
                 <label htmlFor="floatingPassword">Password</label>
               </div>
 
